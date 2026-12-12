@@ -1,0 +1,213 @@
+/* BitBastion · retos web. Mismo tema "terminal en la niebla" que plataforma/static/style.css.
+   Fuentes SIL OFL 1.1 (ver LICENSE-*.txt). */
+@font-face{font-family:"Martian Mono";font-style:normal;font-display:swap;font-weight:100 800;font-stretch:75% 112.5%;
+  src:url(martian-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Martian Mono";font-style:normal;font-display:swap;font-weight:100 800;font-stretch:75% 112.5%;
+  src:url(martian-mono-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;
+  src:url(instrument-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;
+  src:url(instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  /* Superficie clara */
+  --niebla:#dcebe4;      /* fondo */
+  --papel:#f4faf7;       /* paneles claros, campos */
+  --tinta:#0b2a22;       /* texto, botón principal */
+  --suave:#3e5d53;       /* texto secundario (AA sobre niebla) */
+  --linea:#a8cbbd;
+  --acento:#1f8a5f;      /* verde "Bit" */
+  --brillo:#7ccfa5;      /* menta: acento sobre oscuro */
+  --alerta:#ff7a59;      /* cursor, foco y marcadores */
+  /* Piezas oscuras (retos, ventana del reto, gráfica) */
+  --medio:#0f2a23;
+  --medio-2:#14342b;
+  --hondo:#071a15;
+  --borde-2:#1e3d34;
+  --borde:#2d5547;
+  --apagado:#8fb3a5;
+  --claro:#d3e8de;
+  --ok:#7ccfa5;
+  --ok-ink:#176b49;
+  --err:#ff9a80;
+  --err-ink:#a8231c;
+  --mono:"Martian Mono",ui-monospace,Consolas,monospace;
+  --texto:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Superficie: cambian con el modo */
+  --campo:#fff;          /* fondo de campos de texto */
+  --campo-ph:#7f978f;
+  --hover:#e7f2ec;
+  --fila:rgb(11 42 34 / .08);
+  --punto:rgb(11 42 34 / .14);
+  --nav-bg:rgb(220 235 228 / .82);
+  --nav-bd:rgb(11 42 34 / .1);
+  --sombra:var(--sombra);
+  --cabecera:#0b2a22;    /* cabecera de tablas */
+  --sel-bg:#0b2a22;      /* filtro activo */
+  --sel-tx:#7ccfa5;
+  --ok-bg:#e4f3eb;--ok-tx:#0b3d28;
+  --err-bg:#fbe6df;--err-tx:#7a1a14;
+  --halo-1:rgb(124 207 165 / .45);  /* luces del fondo */
+  --halo-2:rgb(45 159 214 / .18);
+  --halo-3:rgb(255 122 89 / .14);
+  --blanco:#fff;
+  --amarillo:#f5c451;    /* punto del medio en las barras de ventana */
+  --brillo-2:#a3e0c0;    /* menta clara: hover del botón principal en terminal */
+  --ph-oscuro:#5f857a;   /* placeholder en terminal */
+  --grid:#1e3d34;        /* rejilla de la gráfica (la usa ctf.js) */
+  /* Compatibilidad con nombres anteriores */
+  --bg:var(--niebla);--tx:var(--tinta);--mut:var(--suave);--bd:var(--linea);--ac:var(--brillo);
+  color-scheme:light;
+  /* Podio del marcador */
+  --oro:#b8860b;--plata:#6f8790;--bronce:#a8612c;
+}
+/* ---------- Modo oscuro (botón de la barra; si no hay elección, sigue al sistema) ---------- */
+:root[data-tema="oscuro"]{
+  --niebla:#071a15;--papel:#0d241e;--tinta:#e3f1ea;--suave:#9cc2b2;--linea:#2d5547;
+  --acento:#4db38a;--brillo:#7ccfa5;--alerta:#ff8a6b;
+  --medio:#0f2d25;--medio-2:#153a30;--hondo:#04110d;--borde-2:#214439;--borde:#336353;
+  --campo:#04110d;--campo-ph:#5f857a;--hover:#12332a;--fila:rgb(124 207 165 / .1);
+  --punto:rgb(124 207 165 / .13);--nav-bg:rgb(7 26 21 / .78);--nav-bd:rgb(124 207 165 / .14);--sombra:rgb(0 0 0 / .6);
+  --cabecera:#04110d;--sel-bg:#7ccfa5;--sel-tx:#04110d;
+  --ok-bg:rgb(124 207 165 / .12);--ok-tx:#a3e0c0;--err-bg:rgb(255 138 107 / .12);--err-tx:#ffb39f;--err-ink:#ff8a6b;
+  --halo-1:rgb(77 179 138 / .28);--halo-2:rgb(45 159 214 / .16);--halo-3:rgb(255 138 107 / .1);
+  color-scheme:dark;
+  --oro:#ffd166;--plata:#c3d0d6;--bronce:#e8a06a;
+}
+*{box-sizing:border-box}
+html{background:var(--niebla);transition:background-color .3s}
+body{margin:0;min-height:100vh;color:var(--tinta);font:400 16.5px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+/* Fondo animado: luces que flotan lento + malla de puntos que avanza en diagonal.
+   Capas fijas detrás del contenido; no afectan el scroll ni los clics. */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{inset:-20%;
+  background:radial-gradient(closest-side,var(--halo-1),transparent) 12% 18%/46vmax 46vmax no-repeat,
+             radial-gradient(closest-side,var(--halo-2),transparent) 88% 30%/52vmax 52vmax no-repeat,
+             radial-gradient(closest-side,var(--halo-3),transparent) 55% 92%/40vmax 40vmax no-repeat;
+  filter:blur(20px);animation:flotar 26s ease-in-out infinite alternate}
+body::after{background:radial-gradient(circle at 1px 1px,var(--punto) 1px,transparent 0) 0 0/18px 18px;
+  -webkit-mask:radial-gradient(120% 90% at 50% 0%,black 40%,transparent 100%);mask:radial-gradient(120% 90% at 50% 0%,black 40%,transparent 100%);
+  animation:deriva 14s linear infinite}
+@keyframes flotar{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(4%,-3%,0) rotate(6deg)}
+  100%{transform:translate3d(-3%,4%,0) rotate(-4deg)}}
+@keyframes deriva{to{background-position:18px 18px}}
+/* Línea de escaneo que baja de vez en cuando, como un monitor */
+main.wrap::before{content:"";position:fixed;left:0;right:0;top:-120px;height:120px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,transparent,var(--halo-1) 85%,transparent);opacity:.35;animation:escanear 9s linear infinite}
+@keyframes escanear{0%{transform:translateY(0)}60%,100%{transform:translateY(calc(100vh + 120px))}}
+::selection{background:var(--brillo);color:var(--tinta)}
+a{color:inherit;text-decoration-color:var(--linea);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--acento)}
+:focus-visible{outline:3px solid var(--alerta);outline-offset:3px;border-radius:4px}
+code{background:var(--papel);border:1px solid var(--linea);padding:1px 6px;border-radius:5px;font:.85em var(--mono)}
+small{color:var(--suave)}
+h1,h2,h3{font-family:var(--mono);font-stretch:75%;font-weight:700;line-height:1.12;letter-spacing:-.02em}
+h3{font-size:1.4rem}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+main.wrap{padding-top:24px;padding-bottom:80px}
+.mut{color:var(--suave)}
+.center{text-align:center}
+
+/* ---------- Barra superior ---------- */
+.navbar{position:sticky;top:0;z-index:40;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--nav-bd)}
+.navbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:62px;flex-wrap:wrap;gap:8px 24px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--tinta);text-decoration:none;font:700 1rem/1 var(--mono);letter-spacing:-.01em}
+.brand img{width:24px;height:auto;transition:transform .3s}
+.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.brand em{font-style:normal;color:var(--acento)}
+.links{display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap}
+.links a,.linkbtn{position:relative;color:var(--tinta);text-decoration:none;background:none;border:0;font:inherit;font-size:.95rem;cursor:pointer;padding:6px 0}
+.links a::after,.linkbtn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.links a:hover::after,.linkbtn:hover::after{transform:scaleX(1)}
+.inline{display:inline;margin:0}
+.tema{display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border:1px solid var(--linea);border-radius:999px;background:var(--papel);
+  color:var(--tinta);font:600 .72rem var(--mono);cursor:pointer;transition:border-color .15s}
+.tema:hover{border-color:var(--acento)}
+/* Interruptor dibujado con CSS: la bolita se mueve al cambiar de modo */
+.tema::before{content:"";width:30px;height:16px;border-radius:999px;flex-shrink:0;
+  background:radial-gradient(circle,var(--alerta) 5px,transparent 5.5px) 0 50%/16px 16px no-repeat,var(--hover);transition:background-position .25s}
+:root[data-tema="oscuro"] .tema::before{background:radial-gradient(circle,var(--brillo) 5px,transparent 5.5px) 14px 50%/16px 16px no-repeat,var(--hondo)}
+
+/* ---------- Encabezado: el título se escribe y queda un cursor ---------- */
+.jumbo{padding:56px 0 18px}
+.eyebrow{display:block;margin-bottom:10px;font:600 .8rem var(--mono);color:var(--acento)}
+.eyebrow::before{content:"~/"}
+.jumbo h1{margin:0;font-size:clamp(2.8rem,7vw,4.8rem);font-weight:800;animation:escribir .9s steps(14) both}
+.jumbo h1::after{content:"";display:inline-block;width:.5em;height:.82em;margin-left:.12em;vertical-align:-.04em;background:var(--alerta);animation:parpadeo 1s steps(1) infinite}
+.jumbo p{margin:14px 0 0;font-size:1.05rem;max-width:60ch}
+.jumbo .mut b,.jumbo p b{color:var(--tinta);font:700 1em var(--mono)}
+@keyframes escribir{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -1em 0 0)}}
+@keyframes parpadeo{50%{opacity:0}}
+
+/* ---------- Paneles y formularios ---------- */
+.panel{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 14px 30px -18px var(--sombra)}
+.narrow{max-width:410px;margin:56px auto;animation:abrir .35s ease-out both}
+.narrow h2{margin:0 0 4px;font-size:2.3rem}
+.narrow h2::after{content:"_";color:var(--alerta);animation:parpadeo 1s steps(1) infinite}
+label{display:block;margin:16px 0;font:600 .74rem var(--mono);color:var(--suave)}
+label::before{content:"$ ";color:var(--acento)}
+input,select{width:100%;padding:11px 12px;border:2px solid var(--linea);border-radius:8px;background:var(--campo);color:var(--tinta);margin-top:6px;font:1rem var(--texto);transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:var(--campo-ph)}
+input:focus,select:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 4px rgb(124 207 165 / .35)}
+
+.btn{display:inline-block;padding:10px 20px;border:2px solid var(--tinta);border-radius:7px;background:transparent;font:600 .95rem var(--texto);cursor:pointer;color:var(--tinta);transition:background .15s,border-color .15s,color .15s,transform .15s}
+.btn:hover{background:var(--brillo);border-color:var(--brillo);color:var(--tinta)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--tinta);color:var(--niebla)}
+.btn.primary:hover{background:var(--acento);border-color:var(--acento);color:var(--blanco)}
+.btn.block{width:100%;margin-top:12px}
+.btn.sm{padding:5px 12px;font-size:.85rem;border-width:1px}
+.btn.danger{color:var(--err-ink);border-color:rgb(168 35 28 / .45)}
+.btn.danger:hover{background:var(--err-ink);border-color:var(--err-ink);color:var(--blanco)}
+
+.alert{padding:12px 16px;border-radius:8px;margin-bottom:18px;border:2px solid;font-weight:500;animation:abrir .3s ease-out both}
+.alert.ok{background:var(--ok-bg);border-color:var(--acento);color:var(--ok-tx)}
+.alert.err{background:var(--err-bg);border-color:var(--alerta);color:var(--err-tx)}
+
+/* ---------- Propio de los retos web ---------- */
+.navbar .brand{cursor:default}
+.jumbo h1{font-size:clamp(2.2rem,6vw,3.8rem)}
+main.wrap>.panel,main.wrap>.ventana,main.wrap>.alert{max-width:760px}
+.panel h2,.ventana h2{margin:0 0 10px;font-size:1.6rem}
+.panel>:last-child,.ventana>:last-child{margin-bottom:0}
+.ventana{position:relative;margin-bottom:20px;padding:56px 26px 24px;color:var(--claro);background:var(--medio);border:1px solid var(--borde);border-radius:14px;
+  box-shadow:0 24px 50px -26px rgb(7 26 21 / .8);animation:abrir .35s ease-out both;overflow-wrap:anywhere}
+.ventana::before{content:attr(data-titulo);position:absolute;left:0;right:0;top:0;height:38px;padding-left:76px;border-bottom:1px solid var(--borde-2);border-radius:14px 14px 0 0;
+  font:600 .74rem/38px var(--mono);color:var(--apagado);white-space:nowrap;overflow:hidden;
+  background:radial-gradient(circle,var(--alerta) 5px,transparent 5.5px) 16px 13px/12px 12px no-repeat,
+             radial-gradient(circle,var(--amarillo) 5px,transparent 5.5px) 34px 13px/12px 12px no-repeat,
+             radial-gradient(circle,var(--brillo) 5px,transparent 5.5px) 52px 13px/12px 12px no-repeat,var(--hondo)}
+.ventana h2{color:var(--blanco)}
+.ventana a{color:var(--brillo);text-decoration-color:rgb(124 207 165 / .4)}
+.ventana code{background:var(--hondo);color:var(--brillo);border-color:var(--borde-2)}
+.ventana small,.ventana .mut{color:var(--apagado)}
+.ventana label{color:var(--apagado)}
+.ventana input,.ventana select{background:var(--hondo);color:var(--blanco);border-color:var(--borde-2)}
+.ventana input::placeholder{color:var(--ph-oscuro)}
+.ventana .btn{color:var(--claro);border-color:var(--borde)}
+.ventana .btn:hover{background:var(--borde-2);border-color:var(--brillo);color:var(--blanco)}
+.ventana .btn.primary{background:var(--brillo);border-color:var(--brillo);color:var(--tinta)}
+.ventana .btn.primary:hover{background:var(--brillo-2);border-color:var(--brillo-2)}
+:root[data-tema="oscuro"] .ventana .btn.primary{color:var(--hondo)}
+pre{margin:12px 0 0;padding:14px 16px;border:1px solid var(--borde-2);border-radius:8px;background:var(--hondo);color:var(--claro);
+  font:.8rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.flag{display:inline-block;margin-top:6px;padding:6px 12px;border:1px solid var(--brillo);border-radius:8px;color:var(--brillo);font:700 .95rem var(--mono);overflow-wrap:anywhere}
+.panel .flag{color:var(--ok-ink)}
+:root[data-tema="oscuro"] .panel .flag{color:var(--brillo)}
+.archivos{list-style:none;padding:0}
+.archivos li{margin:6px 0;font-family:var(--mono);font-size:.9rem}
+.archivos li::before{content:"> ";color:var(--alerta)}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.fila form{margin:0}
+.fila input{margin:0;width:auto;flex:1;min-width:0}
+.producto{padding:10px 0;border-bottom:1px solid var(--borde-2)}
+.producto input{flex:0 0 90px}
+.producto>span{flex:1 1 90px}
+.saldo{font:800 2rem var(--mono);font-stretch:75%;color:var(--brillo)}
+footer{margin-top:32px;color:var(--suave);font-size:.85rem}
+@media (max-width:600px){.wrap{width:min(1080px,100% - 28px)}.jumbo{padding-top:34px}.ventana{padding:52px 16px 18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root:not([data-tema]) .tema{display:none}
+.nx{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}

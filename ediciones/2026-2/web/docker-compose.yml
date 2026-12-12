@@ -1,0 +1,133 @@
+# Un contenedor por reto web (24 servicios). Copia .env.example a .env y:
+#   docker compose up -d --build
+x-reto: &reto
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 256m
+  cpus: 0.5
+  pids_limit: 64
+
+services:
+  inspector:
+    <<: *reto
+    build: ./01-inspector/src
+    ports: ["127.0.0.1:8001:8000"]
+    environment: { FLAG: "${FLAG_INSPECTOR:?copia .env.example a .env primero}" }
+  robots:
+    <<: *reto
+    build: ./02-robots/src
+    ports: ["127.0.0.1:8002:8000"]
+    environment: { FLAG: "${FLAG_ROBOTS:?copia .env.example a .env primero}" }
+  galletas:
+    <<: *reto
+    build: ./03-galletas/src
+    ports: ["127.0.0.1:8003:8000"]
+    environment: { FLAG: "${FLAG_GALLETAS:?copia .env.example a .env primero}" }
+  login:
+    <<: *reto
+    build: ./04-login/src
+    ports: ["127.0.0.1:8004:8000"]
+    environment: { FLAG: "${FLAG_LOGIN:?copia .env.example a .env primero}" }
+  notas:
+    <<: *reto
+    build: ./05-notas/src
+    ports: ["127.0.0.1:8005:8000"]
+    environment: { FLAG: "${FLAG_NOTAS:?copia .env.example a .env primero}" }
+  navegador:
+    <<: *reto
+    build: ./06-navegador/src
+    ports: ["127.0.0.1:8006:8000"]
+    environment: { FLAG_NAVEGADOR: "${FLAG_NAVEGADOR:?copia .env.example a .env primero}" }
+  tienda:
+    <<: *reto
+    build: ./07-tienda/src
+    ports: ["127.0.0.1:8007:8000"]
+    environment: { FLAG_TIENDA: "${FLAG_TIENDA:?copia .env.example a .env primero}" }
+  archivos:
+    <<: *reto
+    build: ./08-archivos/src
+    ports: ["127.0.0.1:8008:8000"]
+    environment: { FLAG_ARCHIVOS: "${FLAG_ARCHIVOS:?copia .env.example a .env primero}" }
+  diagnostico:
+    <<: *reto
+    build: ./09-diagnostico/src
+    ports: ["127.0.0.1:8009:8000"]
+    environment: { FLAG_DIAGNOSTICO: "${FLAG_DIAGNOSTICO:?copia .env.example a .env primero}" }
+  pase:
+    <<: *reto
+    build: ./10-pase/src
+    ports: ["127.0.0.1:8010:8000"]
+    environment: { FLAG_PASE: "${FLAG_PASE:?copia .env.example a .env primero}" }
+  fortaleza:
+    <<: *reto
+    build: ./11-fortaleza/src
+    ports: ["127.0.0.1:8011:8000"]
+    environment: { FLAG_FORTALEZA: "${FLAG_FORTALEZA:?copia .env.example a .env primero}" }
+  redireccion:
+    <<: *reto
+    build: ./12-redireccion/src
+    ports: ["127.0.0.1:8012:8000"]
+    environment: { FLAG_REDIRECCION: "${FLAG_REDIRECCION:?copia .env.example a .env primero}" }
+  perfil:
+    <<: *reto
+    build: ./13-perfil/src
+    ports: ["127.0.0.1:8013:8000"]
+    environment: { FLAG_PERFIL: "${FLAG_PERFIL:?copia .env.example a .env primero}" }
+  nosql:
+    <<: *reto
+    build: ./14-nosql/src
+    ports: ["127.0.0.1:8014:8000"]
+    environment: { FLAG_NOSQL: "${FLAG_NOSQL:?copia .env.example a .env primero}" }
+  ciega:
+    <<: *reto
+    build: ./15-ciega/src
+    ports: ["127.0.0.1:8015:8000"]
+    environment: { FLAG_CIEGA: "${FLAG_CIEGA:?copia .env.example a .env primero}" }
+  jwt:
+    <<: *reto
+    build: ./16-jwt/src
+    ports: ["127.0.0.1:8016:8000"]
+    environment: { FLAG_JWT: "${FLAG_JWT:?copia .env.example a .env primero}" }
+  git:
+    <<: *reto
+    build: ./17-git/src
+    ports: ["127.0.0.1:8017:8000"]
+    environment: { FLAG_GIT: "${FLAG_GIT:?copia .env.example a .env primero}" }
+  ssrf:
+    <<: *reto
+    build: ./18-ssrf/src
+    ports: ["127.0.0.1:8018:8000"]
+    environment: { FLAG_SSRF: "${FLAG_SSRF:?copia .env.example a .env primero}" }
+  xxe:
+    <<: *reto
+    build: ./19-xxe/src
+    ports: ["127.0.0.1:8019:8000"]
+    environment: { FLAG_XXE: "${FLAG_XXE:?copia .env.example a .env primero}" }
+  reflejado:
+    <<: *reto
+    build: ./20-reflejado/src
+    ports: ["127.0.0.1:8020:8000"]
+    environment: { FLAG_REFLEJADO: "${FLAG_REFLEJADO:?copia .env.example a .env primero}" }
+  almacenado:
+    <<: *reto
+    build: ./21-almacenado/src
+    ports: ["127.0.0.1:8021:8000"]
+    environment: { FLAG_ALMACENADO: "${FLAG_ALMACENADO:?copia .env.example a .env primero}" }
+  plantilla:
+    <<: *reto
+    build: ./22-plantilla/src
+    ports: ["127.0.0.1:8022:8000"]
+    environment: { FLAG_PLANTILLA: "${FLAG_PLANTILLA:?copia .env.example a .env primero}" }
+  serial:
+    <<: *reto
+    build: ./23-serial/src
+    ports: ["127.0.0.1:8023:8000"]
+    environment: { FLAG_SERIAL: "${FLAG_SERIAL:?copia .env.example a .env primero}" }
+  subida:
+    <<: *reto
+    build: ./24-subida/src
+    ports: ["127.0.0.1:8024:8000"]
+    environment: { FLAG_SUBIDA: "${FLAG_SUBIDA:?copia .env.example a .env primero}" }

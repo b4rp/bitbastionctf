@@ -1,0 +1,43 @@
+Acta de la reunión semanal del club
+Se abre la sesión con la lectura del acta anterior. 	    	 
+Propuesta: cambiar el horario de los miércoles a las 19:00. 		 	  	
+Se aprueba comprar un segundo Raspberry Pi para el laboratorio. 			 	  
+Recordatorio: renovar el dominio del club antes de fin de mes. 	    	 
+Pendiente: definir el temario de la próxima charla de OSINT. 		    	
+Se discute el presupuesto para las camisetas del próximo evento. 			  		
+Alguien dejó café a medio tomar sobre el router del laboratorio otra vez. 			 	  
+Moción aprobada: el ganador del CTF elige la próxima película de cine-debate. 		 	  	
+Se recuerda apagar las máquinas del laboratorio al terminar. 		 				
+Pendiente revisar las actas de la reunión pasada antes del viernes. 		 			 
+Se abre la sesión con la lectura del acta anterior. 				 		
+Propuesta: cambiar el horario de los miércoles a las 19:00.  		  		
+Se aprueba comprar un segundo Raspberry Pi para el laboratorio. 			  		
+Recordatorio: renovar el dominio del club antes de fin de mes. 			    
+Pendiente: definir el temario de la próxima charla de OSINT.  		 	  
+Se discute el presupuesto para las camisetas del próximo evento. 		   		
+Alguien dejó café a medio tomar sobre el router del laboratorio otra vez.  		   	
+Moción aprobada: el ganador del CTF elige la próxima película de cine-debate.  		    
+Se recuerda apagar las máquinas del laboratorio al terminar. 			  		
+Pendiente revisar las actas de la reunión pasada antes del viernes. 	 					
+Se abre la sesión con la lectura del acta anterior. 				  	
+Propuesta: cambiar el horario de los miércoles a las 19:00. 	 					
+Se aprueba comprar un segundo Raspberry Pi para el laboratorio. 			 	  
+Recordatorio: renovar el dominio del club antes de fin de mes.  		 	  
+Pendiente: definir el temario de la próxima charla de OSINT. 		   	 
+Se discute el presupuesto para las camisetas del próximo evento. 			  		
+Alguien dejó café a medio tomar sobre el router del laboratorio otra vez. 	 					
+Moción aprobada: el ganador del CTF elige la próxima película de cine-debate. 			 	  
+Se recuerda apagar las máquinas del laboratorio al terminar.  		 	  
+Pendiente revisar las actas de la reunión pasada antes del viernes. 		 		 	
+Se abre la sesión con la lectura del acta anterior. 		   	 
+Propuesta: cambiar el horario de los miércoles a las 19:00.  		   	
+Se aprueba comprar un segundo Raspberry Pi para el laboratorio.  		  		
+Recordatorio: renovar el dominio del club antes de fin de mes. 		 			 
+Pendiente: definir el temario de la próxima charla de OSINT. 	 					
+Se discute el presupuesto para las camisetas del próximo evento. 		 	   
+Alguien dejó café a medio tomar sobre el router del laboratorio otra vez.  		 	  
+Moción aprobada: el ganador del CTF elige la próxima película de cine-debate. 		   	 
+Se recuerda apagar las máquinas del laboratorio al terminar. 		 		  
+Pendiente revisar las actas de la reunión pasada antes del viernes.  		 	  
+Se abre la sesión con la lectura del acta anterior. 		 			 
+Propuesta: cambiar el horario de los miércoles a las 19:00. 					 	
